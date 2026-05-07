@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GuardiaDigital — Theo, tu bibliotecario digital</title>
+  <meta name="description" content="¿Recibiste un mensaje raro? Theo te dice si es seguro, sospechoso o una estafa — en palabras simples y sin juzgarte." />
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{min-height:100vh;background:linear-gradient(160deg,#0f2027 0%,#1a3a4a 50%,#0f3460 100%);font-family:Georgia,serif}
+    .stars{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(circle,rgba(255,255,255,.06) 1px,transparent 1px);background-size:40px 40px}
+    .wrap{max-width:680px;margin:0 auto;padding:32px 20px 60px;position:relative;z-index:1}
+    .badge{display:inline-flex;align-items:center;gap:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:10px 24px;margin-bottom:24px;font-family:sans-serif;font-size:13px;letter-spacing:3px;font-weight:600;text-transform:uppercase;color:#7dd3fc}
+    .header{text-align:center;margin-bottom:36px}
+    .av-wrap{width:90px;height:90px;border-radius:50%;margin:0 auto 14px;overflow:hidden;transition:all .5s ease}
+    h1{color:#f0f9ff;font-size:28px;font-weight:700;margin-bottom:6px;letter-spacing:-.5px}
+    .sub{color:#93c5fd;font-size:17px;font-style:italic;line-height:1.5}
+    .desc{color:rgba(255,255,255,.65);font-size:16px;line-height:1.7;max-width:460px;margin:16px auto 0;font-family:sans-serif}
+    .card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:24px;margin-bottom:16px}
+    .card label{color:#bae6fd;font-size:15px;font-family:sans-serif;font-weight:600;display:block;margin-bottom:12px}
+    textarea{width:100%;min-height:130px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:14px 16px;color:#f0f9ff;font-size:16px;font-family:sans-serif;line-height:1.6;resize:vertical;outline:none;transition:border-color .2s}
+    textarea:focus{border-color:rgba(125,211,252,.5)}
+    .cc{text-align:right;font-family:sans-serif;font-size:12px;margin-top:4px;color:rgba(255,255,255,.3);transition:color .2s}
+    .ccw{color:#f87171!important}
+    .abtn{margin-top:10px;width:100%;padding:16px;border:none;border-radius:12px;color:#fff;font-size:17px;font-weight:700;font-family:sans-serif;cursor:pointer;transition:all .2s;letter-spacing:.3px}
+    .abtn:not(:disabled){background:linear-gradient(135deg,#0ea5e9,#0284c7);box-shadow:0 4px 20px rgba(14,165,233,.4)}
+    .abtn:disabled{background:rgba(125,211,252,.2);color:rgba(255,255,255,.4);cursor:not-allowed;box-shadow:none}
+    .exl{color:rgba(255,255,255,.4);font-size:13px;font-family:sans-serif;text-align:center;margin-bottom:10px;letter-spacing:1px;text-transform:uppercase}
+    .exb{display:block;width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px 14px;color:rgba(255,255,255,.55);font-size:13px;font-family:sans-serif;text-align:left;cursor:pointer;line-height:1.5;margin-bottom:8px;transition:all .2s}
+    .exb:hover{background:rgba(255,255,255,.08);color:rgba(255,255,255,.8)}
+    .errbox{background:#fef2f2;border:1px solid #fca5a5;border-radius:14px;padding:16px 20px;color:#b91c1c;font-family:sans-serif;font-size:15px;margin-bottom:16px;display:none}
+    .rcard{border-radius:20px;padding:28px 24px;transition:all .4s ease}
+    .vhead{display:flex;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:20px}
+    .vic{font-size:36px}
+    .vlsm{font-size:11px;font-family:sans-serif;font-weight:700;letter-spacing:2px;text-transform:uppercase;opacity:.7;margin-bottom:2px}
+    .vl{font-size:20px;font-weight:700;font-family:sans-serif}
+    .rtitle{font-size:22px;color:#1e293b;margin-bottom:20px;font-weight:700;line-height:1.3}
+    .rl{font-size:13px;font-family:sans-serif;font-weight:700;color:#64748b;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px}
+    .rlist{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+    .ri{display:flex;gap:10px;align-items:flex-start;font-size:16px;color:#334155;font-family:sans-serif;line-height:1.5}
+    .tbadge{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:6px 14px;margin-bottom:18px}
+    .tl{font-size:13px;font-family:sans-serif;font-weight:600}
+    .abox{border-radius:12px;padding:16px 18px}
+    .al{font-size:13px;font-family:sans-serif;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+    .at{font-size:17px;color:#1e293b;font-family:sans-serif;font-weight:600;line-height:1.5}
+    .rbtn{margin-top:20px;width:100%;padding:13px;background:transparent;border-radius:10px;font-size:15px;font-family:sans-serif;font-weight:600;cursor:pointer}
+    .footer{margin-top:40px;text-align:center;color:rgba(255,255,255,.25);font-size:12px;font-family:sans-serif;line-height:1.7}
+  </style>
+</head>
+<body>
+
+<div class="stars"></div>
+<div class="wrap">
+  <div class="header">
+    <div><span class="badge">🛡️ GuardiaDigital</span></div>
+    <div id="av-wrap" class="av-wrap">
+      <svg id="theo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+        <defs>
+          <linearGradient id="sg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0891b2"/><stop offset="50%" stop-color="#6366f1"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient>
+          <linearGradient id="cg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2e2a6e"/><stop offset="100%" stop-color="#0f0c2e"/></linearGradient>
+        </defs>
+        <path d="M 5 100 L 20 72 Q 35 82 50 79 Q 65 82 80 72 L 95 100 Z" fill="url(#cg)"/>
+        <path d="M 10 100 L 24 74 Q 38 83 50 80 Q 62 83 76 74 L 90 100 Z" fill="#3d3a8e" opacity="0.35"/>
+        <path d="M 32 94 Q 37 83 43 82 L 50 84 L 57 82 Q 63 83 68 94 Z" fill="url(#sg)"/>
+        <rect x="44" y="67" width="12" height="16" rx="5" fill="#FDBCB4"/>
+        <ellipse cx="50" cy="46" rx="22" ry="25" fill="#FDBCB4"/>
+        <ellipse cx="28" cy="47" rx="3.5" ry="4.5" fill="#F0A898"/>
+        <ellipse cx="72" cy="47" rx="3.5" ry="4.5" fill="#F0A898"/>
+        <path d="M 28 50 Q 25 34 28 24 Q 33 11 50 10 Q 67 11 72 24 Q 75 34 72 50 Q 68 32 50 30 Q 32 32 28 50 Z" fill="#6B3A2A"/>
+        <path id="lb" d="M 35 40 Q 41 38 45 40" stroke="#4A2C15" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <path id="rb" d="M 55 40 Q 59 38 65 40" stroke="#4A2C15" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <ellipse id="le" cx="41" cy="46" rx="5.2" ry="4.5" fill="white"/>
+        <ellipse id="re" cx="59" cy="46" rx="5.2" ry="4.5" fill="white"/>
+        <circle id="lp" cx="41.5" cy="46" r="2.8" fill="#2D1A0E"/>
+        <circle id="rp" cx="59.5" cy="46" r="2.8" fill="#2D1A0E"/>
+        <circle id="ls" cx="43" cy="44.5" r="0.9" fill="white"/>
+        <circle id="rs" cx="61" cy="44.5" r="0.9" fill="white"/>
+        <ellipse cx="50" cy="54" rx="1.8" ry="1.2" fill="#D4907A" opacity="0.7"/>
+        <path id="mo" d="M 40 61 Q 50 67 60 61" stroke="#C0786A" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <ellipse cx="33" cy="52" rx="5.5" ry="3.5" fill="#FFB5A7" opacity="0.4"/>
+        <ellipse cx="67" cy="52" rx="5.5" ry="3.5" fill="#FFB5A7" opacity="0.4"/>
+      </svg>
+    </div>
+    <h1>Hola, soy Theo</h1>
+    <p class="sub">Tu bibliotecario digital de confianza</p>
+    <p class="desc">¿Recibiste un mensaje raro? Cuéntame y te digo si es seguro, sospechoso o una estafa — sin juzgarte y en palabras simples.</p>
+  </div>
+
+  <div id="inp-sec">
+    <div class="card">
+      <label>📋 Pega aquí el mensaje, enlace o descripción de la llamada:</label>
+      <textarea id="msg" placeholder='Por ejemplo: "Me llegó un mensaje del banco diciendo que mi cuenta fue bloqueada..."'></textarea>
+      <div id="cc" class="cc">0 / 800</div>
+      <button id="abtn" class="abtn" disabled>🔍 Analizar con Theo</button>
+    </div>
+    <div id="exsec">
+      <p class="exl">¿No sabes cómo empezar? Prueba un ejemplo:</p>
+    </div>
+  </div>
+
+  <div id="errbox" class="errbox"></div>
+  <div id="ressec" style="display:none"></div>
+
+  <div class="footer">
+    <p>🛡️ GuardiaDigital · Theo, el bibliotecario digital</p>
+    <p style="margin-top:4px">Diseñado para proteger a personas mayores en Chile</p>
+  </div>
+</div>
+
+<script>
+const EJS = [
+  "El SII me mandó un correo diciendo que tengo una deuda y debo pagar antes de las 24 horas haciendo clic aquí: sii-cl.pagos.net",
+  "Mi banco me llamó para verificar mi identidad y me pidió las coordenadas de mi tarjeta",
+  "Gané un premio de $500.000 de Falabella. Me pidieron mis datos y $5.000 para el despacho",
+  "El correo de mi municipalidad me avisa que mi bono social está disponible este mes"
+];
+
+const EX = {
+  default:     { lb:"M 35 40 Q 41 38 45 40", rb:"M 55 40 Q 59 38 65 40", lry:4.5, rry:4.5, pdx:.5,  pdy:0,   mo:"M 40 61 Q 50 67 60 61", mf:"none" },
+  loading:     { lb:"M 35 38 Q 41 36 45 38", rb:"M 55 36 Q 59 34 65 36", lry:3.5, rry:4.5, pdx:1,   pdy:-1.5,mo:"M 40 62 Q 50 64 60 62", mf:"none" },
+  seguro:      { lb:"M 35 40 Q 41 39 45 40", rb:"M 55 39 Q 59 39 65 40", lry:3,   rry:3,   pdx:.5,  pdy:1,   mo:"M 37 60 Q 50 72 63 60", mf:"none" },
+  sospechoso:  { lb:"M 35 40 Q 41 38 45 40", rb:"M 55 37 Q 59 35 65 38", lry:4.5, rry:3.5, pdx:.5,  pdy:0,   mo:"M 40 64 Q 50 60 60 64", mf:"none" },
+  estafa:      { lb:"M 35 37 Q 41 34 45 37", rb:"M 55 37 Q 59 34 65 37", lry:6.5, rry:6.5, pdx:0,   pdy:0,   mo:"M 43 61 Q 50 69 57 61 Q 57 66 50 67 Q 43 66 43 61", mf:"#b07060" }
+};
+
+const AS = {
+  default:    { bg:"linear-gradient(135deg,#1e5f8e,#0f3460)", br:"rgba(125,211,252,.4)", sh:"0 0 40px rgba(125,211,252,.2)" },
+  loading:    { bg:"linear-gradient(135deg,#2a3a70,#152050)", br:"rgba(125,211,252,.3)", sh:"0 0 40px rgba(125,211,252,.15)" },
+  seguro:     { bg:"linear-gradient(135deg,#1a7f4b,#0f5c35)", br:"rgba(26,127,75,.5)",  sh:"0 0 40px rgba(26,127,75,.3)" },
+  sospechoso: { bg:"linear-gradient(135deg,#b07d00,#8a6000)", br:"rgba(245,200,66,.5)", sh:"0 0 40px rgba(138,96,0,.3)" },
+  estafa:     { bg:"linear-gradient(135deg,#b91c1c,#7f1d1d)", br:"rgba(252,165,165,.5)",sh:"0 0 40px rgba(185,28,28,.3)" }
+};
+
+const VD = {
+  seguro:     { color:"#1a7f4b", bg:"#e8f8ef", border:"#a3d9bb", icon:"✅", label:"Parece seguro",                    glow:"0 0 30px rgba(26,127,75,.15)" },
+  sospechoso: { color:"#8a6000", bg:"#fff8e6", border:"#f5c842", icon:"⚠️", label:"Tengo dudas",                      glow:"0 0 30px rgba(138,96,0,.12)" },
+  estafa:     { color:"#b91c1c", bg:"#fef2f2", border:"#fca5a5", icon:"🚨", label:"¡Cuidado! Esto parece una estafa", glow:"0 0 30px rgba(185,28,28,.15)" }
+};
+
+const TD = {
+  calmado:   { label:"Theo está tranquilo",          icon:"😌", bg:"rgba(26,127,75,.1)",   color:"#1a7f4b", border:"rgba(26,127,75,.25)" },
+  precaucion:{ label:"Theo recomienda precaución",   icon:"🧐", bg:"rgba(138,96,0,.1)",    color:"#8a6000", border:"rgba(245,200,66,.35)" },
+  alerta:    { label:"Theo está en alerta",          icon:"😰", bg:"rgba(185,28,28,.1)",   color:"#b91c1c", border:"rgba(252,165,165,.4)" }
+};
+
+const TH = ["Theo está leyendo con cuidado","Buscando señales de alerta","Revisando los detalles","Preparando su respuesta"];
+
+const G = id => document.getElementById(id);
+const msg=G("msg"), cc=G("cc"), abtn=G("abtn"), inpSec=G("inp-sec"), exSec=G("exsec"), errbox=G("errbox"), resSec=G("ressec"), avWrap=G("av-wrap");
+const sv = { lb:G("lb"), rb:G("rb"), le:G("le"), re:G("re"), lp:G("lp"), rp:G("rp"), ls:G("ls"), rs:G("rs"), mo:G("mo") };
+
+let st="default", blinkT=null, thinkT=null, thinkI=0;
+
+function setAvatar(s) {
+  st = s;
+  const a = AS[s] || AS.default;
+  avWrap.style.background = a.bg;
+  avWrap.style.border = "3px solid " + a.br;
+  avWrap.style.boxShadow = a.sh;
+  const e = EX[s] || EX.default;
+  sv.lb.setAttribute("d", e.lb);
+  sv.rb.setAttribute("d", e.rb);
+  sv.le.setAttribute("ry", e.lry);
+  sv.re.setAttribute("ry", e.rry);
+  sv.lp.setAttribute("cx", 41 + e.pdx); sv.lp.setAttribute("cy", 46 + e.pdy);
+  sv.rp.setAttribute("cx", 59 + e.pdx); sv.rp.setAttribute("cy", 46 + e.pdy);
+  sv.ls.setAttribute("cx", 42.5 + e.pdx); sv.ls.setAttribute("cy", 44.5 + e.pdy);
+  sv.rs.setAttribute("cx", 60.5 + e.pdx); sv.rs.setAttribute("cy", 44.5 + e.pdy);
+  sv.mo.setAttribute("d", e.mo);
+  sv.mo.setAttribute("fill", e.mf);
+}
+
+function startBlink() {
+  stopBlink();
+  const go = () => {
+    blinkT = setTimeout(() => {
+      sv.le.setAttribute("ry", "0.3"); sv.re.setAttribute("ry", "0.3");
+      setTimeout(() => {
+        const e = EX[st] || EX.default;
+        sv.le.setAttribute("ry", e.lry); sv.re.setAttribute("ry", e.rry);
+        blinkT = setTimeout(go, 1800 + Math.random() * 2000);
+      }, 130);
+    }, 900 + Math.random() * 900);
+  };
+  go();
+}
+function stopBlink() { clearTimeout(blinkT); blinkT = null; }
+
+setAvatar("default");
+startBlink();
+
+EJS.forEach(ej => {
+  const b = document.createElement("button");
+  b.className = "exb";
+  b.textContent = "💬 " + (ej.length > 80 ? ej.slice(0, 80) + "..." : ej);
+  b.onclick = () => { msg.value = ej; upd(); };
+  exSec.appendChild(b);
+});
+
+msg.addEventListener("input", upd);
+abtn.addEventListener("click", analyze);
+
+function upd() {
+  if (msg.value.length > 800) msg.value = msg.value.slice(0, 800);
+  cc.textContent = msg.value.length + " / 800";
+  cc.classList.toggle("ccw", msg.value.length > 720);
+  abtn.disabled = !msg.value.trim();
+}
+
+async function analyze() {
+  const input = msg.value.trim();
+  if (!input) return;
+  abtn.disabled = true;
+  errbox.style.display = "none";
+  resSec.style.display = "none";
+  exSec.style.display = "none";
+  stopBlink();
+  setAvatar("loading");
+  thinkI = 0;
+  abtn.textContent = "🔍 " + TH[0] + "...";
+  thinkT = setInterval(() => { thinkI = (thinkI + 1) % TH.length; abtn.textContent = "🔍 " + TH[thinkI] + "..."; }, 1800);
+
+  try {
+    // ✅ Llama al proxy — la API key nunca toca el navegador
+    const res = await fetch("/api/analizar", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: input })
+    });
+
+    const parsed = await res.json();
+    if (!res.ok) throw new Error(parsed.error || "Error desconocido");
+    showResult(parsed);
+  } catch (e) {
+    errbox.textContent = "⚠️ " + (e.message || "Hubo un problema. Intenta nuevamente.");
+    errbox.style.display = "block";
+    setAvatar("default");
+    startBlink();
+  } finally {
+    clearInterval(thinkT);
+    abtn.textContent = "🔍 Analizar con Theo";
+    abtn.disabled = !msg.value.trim();
+  }
+}
+
+function showResult(p) {
+  const v = p.veredicto, cfg = VD[v], t = TD[p.tono];
+  setAvatar(v);
+  startBlink();
+  inpSec.style.display = "none";
+  const razones = (p.razones || []).map(r =>
+    `<li class="ri"><span style="color:${cfg.color};font-weight:700;flex-shrink:0">•</span>${r}</li>`
+  ).join("");
+  const tonoH = t
+    ? `<div class="tbadge" style="background:${t.bg};border:1px solid ${t.border}"><span style="font-size:16px">${t.icon}</span><span class="tl" style="color:${t.color}">${t.label}</span></div>`
+    : "";
+  resSec.innerHTML = `
+    <div class="rcard" style="background:${cfg.bg};border:2px solid ${cfg.border};box-shadow:${cfg.glow}">
+      <div class="vhead" style="border-bottom:1px solid ${cfg.border}">
+        <span class="vic">${cfg.icon}</span>
+        <div>
+          <div class="vlsm" style="color:${cfg.color}">Veredicto de Theo</div>
+          <div class="vl" style="color:${cfg.color}">${cfg.label}</div>
+        </div>
+      </div>
+      <h2 class="rtitle">${p.titulo}</h2>
+      <p class="rl">Por qué:</p>
+      <ul class="rlist">${razones}</ul>
+      ${tonoH}
+      <div class="abox" style="background:${cfg.color}18;border:1px solid ${cfg.border}">
+        <p class="al" style="color:${cfg.color}">✋ Qué hacer ahora:</p>
+        <p class="at">${p.accion}</p>
+      </div>
+      <button class="rbtn" onclick="resetApp()" style="border:1px solid ${cfg.border};color:${cfg.color}">Analizar otro mensaje</button>
+    </div>`;
+  resSec.style.display = "block";
+}
+
+function resetApp() {
+  msg.value = ""; upd();
+  resSec.style.display = "none";
+  errbox.style.display = "none";
+  inpSec.style.display = "block";
+  exSec.style.display = "block";
+  setAvatar("default");
+}
+</script>
+</body>
+</html>
